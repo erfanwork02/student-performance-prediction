@@ -84,3 +84,37 @@ sns.heatmap(
 
 plt.title("Correlation Heatmap")
 plt.show()
+
+
+# Data Preprocessing
+
+
+print("\n Missing Values: ")
+print(df.isnull().sum())
+
+
+# Encoding Categorical Variables
+
+print("\n Categorical Columns: ")
+print(df.select_dtypes(include="object").columns)
+
+
+# One-Hot Encoding
+
+df= pd.get_dummies(df, drop_first=True)
+
+print("\n Dataset after Encoding:")
+print(df.columns)
+print(df.head())
+
+
+X = df.drop("G3", axis = 1)
+Y = df["G3"]
+
+# Machine Learning Preparation
+
+print("\nFeatures shape:")
+print(X.shape)
+
+print("\nTarget shape:")
+print(Y.shape)
