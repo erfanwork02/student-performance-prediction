@@ -1,7 +1,12 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+
 from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression 
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+
 
 df= pd.read_csv("Data/student-mat.csv", sep =";")
 
@@ -37,7 +42,7 @@ plt.title("Distribution of Final Grades")
 plt.xlabel("Final Grade(G3)")
 plt.ylabel("Number of Students")
 
-#plt.show()
+plt.show()
 
 # 2. Study time vs Final Grades
 plt.figure(figsize = (8,5))
@@ -48,7 +53,7 @@ plt.title("Study Time Vs Final Grade")
 plt.xlabel("Study Time")
 plt.ylabel("Final Grades(G3)")
 
-#plt.show()
+plt.show()
 
 
 # 3. Absences vs Final Grade
@@ -68,7 +73,7 @@ plt.title("Absence vs Final grades")
 plt.xlabel("absences")
 plt.ylabel("G3")
 
-#plt.show()
+plt.show()
 
 # 4. Correlation Heatmap
 
@@ -121,6 +126,9 @@ print("\nTarget shape:")
 print(Y.shape)
 
 
+# Split Dataset
+
+
 X_train, X_test, Y_train, Y_test = train_test_split(
     X,
     Y,
@@ -139,3 +147,61 @@ print(Y_train.shape)
 
 print("\n Testing Target Shape: ")
 print(Y_test.shape)
+
+
+# Train Linear Regression Model
+
+model = LinearRegression()
+
+model.fit(X_train, Y_train)
+Y_pred =model.predict(X_test)
+
+print("\n Model Training completed.")
+print("Number of predictions: ", len(Y_pred))
+
+
+# Model Evaluation
+
+
+mae = mean_absolute_error(Y_test, Y_pred)
+mse = mean_squared_error(Y_test, Y_pred)
+rmse = mse** 0.5
+r2 = r2_score(Y_test, Y_pred)
+
+print("\n ======== MODEL EVALUTION =========")
+
+print("Mean Absolute Error (MAE): ", round(mae,2))
+print("Mean Squared Error (MSE): ", round(mse, 2))
+print("Root Mean Squared Error(RMSE): ", round(rmse, 2))
+print("R2 Score: ", round(r2, 2))
+
+
+
+# Actual vs Predicted Grades
+
+
+results = pd.DataFrame({
+    "Actual Grade": Y_test,
+    "Predicted Grade" : Y_pred
+
+
+})
+
+print("\n =========== ACTUAL VS PREDICTED ===========")
+print(results.head(10))
+
+
+
+# Actual vs Predicted Plot
+
+
+
+plt.figure(figsize=(8,6))
+
+plt.scatter(Y_test, Y_pred)
+
+plt.xlabel("Actual Grades")
+plt.ylabel("Predicted Grades")
+plt.title("Actual vs Predicted Student Grades")
+
+plt.show()
