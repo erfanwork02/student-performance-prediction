@@ -1,6 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+from sklearn.model_selection import train_test_split
 
 df= pd.read_csv("Data/student-mat.csv", sep =";")
 
@@ -118,3 +119,23 @@ print(X.shape)
 
 print("\nTarget shape:")
 print(Y.shape)
+
+
+X_train, X_test, Y_train, Y_test = train_test_split(
+    X,
+    Y,
+    test_size= 0.20,
+    random_state=42
+)
+
+print("\nTraining Features Shape: ")
+print(X_train.shape)
+
+print("\n Testing Features Shape: ")
+print(X_test.shape)
+
+print("\n Training Target Shape: ")
+print(Y_train.shape)
+
+print("\n Testing Target Shape: ")
+print(Y_test.shape)
